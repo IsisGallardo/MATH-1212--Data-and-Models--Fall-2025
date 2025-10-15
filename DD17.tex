@@ -1,0 +1,374 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\title{MATH 1212: Basic Probability Concepts}
+\subtitle{DD17 - Introduction to Probability}
+\author{}
+\date{\today}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Learning Objectives}
+\begin{itemize}
+\item \textbf{LO 1.} Construct sample spaces
+\item \textbf{LO 2.} Compute and interpret probabilities
+\item \textbf{LO 3.} Approximate probabilities by using the Empirical Method
+\item \textbf{LO 4.} Approximate probabilities by using simulation
+\end{itemize}
+\end{frame}
+
+\section{Basic Concepts}
+
+\begin{frame}{What is Probability?}
+\begin{block}{Key Definitions}
+\begin{itemize}
+\item \textbf{Probability experiment:} An action whose outcome cannot be predicted with certainty
+\item \textbf{Sample space:} Contains all possible outcomes
+\item \textbf{Event:} A subset of the sample space
+\item \textbf{Simple event:} Contains exactly one outcome
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Example: Rolling a Die}
+\textbf{Experiment:} Rolling a fair six-sided die
+
+\begin{itemize}
+\item \textbf{Sample Space:} $S = \{1, 2, 3, 4, 5, 6\}$
+\item \textbf{Event A:} Rolling an even number
+  \begin{itemize}
+  \item $A = \{2, 4, 6\}$
+  \end{itemize}
+\item \textbf{Event B:} Rolling a number greater than 4
+  \begin{itemize}
+  \item $B = \{5, 6\}$
+  \end{itemize}
+\item \textbf{Simple Event:} Rolling a 3
+  \begin{itemize}
+  \item $\{3\}$
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Properties of Probability}
+\begin{block}{Basic Rules}
+\begin{itemize}
+\item For any event $A$: $0 \leq P(A) \leq 1$
+\item If $A$ cannot occur: $P(A) = 0$
+\item If $A$ is certain to occur: $P(A) = 1$
+\item \textbf{Law of Large Numbers:} As an experiment is repeated many times, the proportion of times an event occurs approaches its probability
+\end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+\textbf{Unusual Events:} Events with small probability (often $P(A) < 0.05$)
+\end{frame}
+
+\section{Equally Likely Outcomes}
+
+\begin{frame}{Computing Probabilities: Equally Likely Outcomes}
+\begin{block}{Formula}
+If a sample space has $n$ equally likely outcomes, and event $A$ has $k$ outcomes:
+$$P(A) = \frac{\text{Number of outcomes in } A}{\text{Number of outcomes in sample space}} = \frac{k}{n}$$
+\end{block}
+
+\vspace{0.3cm}
+\textbf{Example:} Drawing a card from a standard deck
+\begin{itemize}
+\item $P(\text{drawing a heart}) = \frac{13}{52} = \frac{1}{4} = 0.25$
+\item $P(\text{drawing an ace}) = \frac{4}{52} = \frac{1}{13} \approx 0.077$
+\end{itemize}
+\end{frame}
+
+\section{Problem 3: Two Coins}
+
+\begin{frame}{Problem 3: Penny and Nickel}
+\textbf{Experiment:} Toss a penny and a nickel (both fair coins)
+
+\vspace{0.3cm}
+\textbf{(a) Sample Space:}
+
+Let H = heads, T = tails. Format: (Penny, Nickel)
+
+$$S = \{(H,H), (H,T), (T,H), (T,T)\}$$
+
+All four outcomes are equally likely, each with probability $\frac{1}{4} = 0.25$
+\end{frame}
+
+\begin{frame}{Problem 3: Two Coins (continued)}
+\textbf{(b) Probability that one coin is heads and the other is tails:}
+
+Event $A = \{(H,T), (T,H)\}$
+
+$$P(A) = \frac{2}{4} = \frac{1}{2} = 0.5$$
+
+\vspace{0.5cm}
+\textbf{(c) Probability that both coins are the same:}
+
+Event $B = \{(H,H), (T,T)\}$
+
+$$P(B) = \frac{2}{4} = \frac{1}{2} = 0.5$$
+\end{frame}
+
+\section{Problem 4: Three Coins}
+
+\begin{frame}{Problem 4: Three Fair Coins}
+\textbf{Experiment:} Toss a fair coin three times
+
+\vspace{0.3cm}
+\textbf{(a) Sample Space (8 outcomes):}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+HHH & HHT \\
+\hline
+HTH & HTT \\
+\hline
+THH & THT \\
+\hline
+TTH & TTT \\
+\hline
+\end{tabular}
+\end{center}
+
+$$S = \{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\}$$
+\end{frame}
+
+\begin{frame}{Problem 4: Three Coins (continued)}
+\textbf{(b) \& (c) Probability of each simple event:}
+
+Each outcome is equally likely: $P(\text{each outcome}) = \frac{1}{8} = 0.125$
+
+\vspace{0.3cm}
+Yes, all outcomes are equally likely!
+
+\vspace{0.5cm}
+\textbf{(d) Probability that all three tosses are heads:}
+
+Event: $\{HHH\}$
+
+$$P(\text{all heads}) = \frac{1}{8} = 0.125$$
+\end{frame}
+
+\begin{frame}{Problem 4: Three Coins (continued)}
+\textbf{(e) Probability that all tosses are the same:}
+
+Event: $\{HHH, TTT\}$
+
+$$P(\text{all same}) = \frac{2}{8} = \frac{1}{4} = 0.25$$
+
+\vspace{0.5cm}
+\textbf{(f) Probability that exactly one toss is heads:}
+
+Event: $\{HTT, THT, TTH\}$
+
+$$P(\text{exactly one head}) = \frac{3}{8} = 0.375$$
+\end{frame}
+
+\begin{frame}{Problem 4: Three Coins (continued)}
+\textbf{(g) Probability that exactly two tosses are heads:}
+
+Event: $\{HHT, HTH, THH\}$
+
+$$P(\text{exactly two heads}) = \frac{3}{8} = 0.375$$
+
+\vspace{0.5cm}
+\textbf{Summary for 3 coins:}
+\begin{itemize}
+\item 0 heads: $P = \frac{1}{8} = 0.125$
+\item 1 head: $P = \frac{3}{8} = 0.375$
+\item 2 heads: $P = \frac{3}{8} = 0.375$
+\item 3 heads: $P = \frac{1}{8} = 0.125$
+\end{itemize}
+\end{frame}
+
+\section{Problem 5: Simulation}
+
+\begin{frame}{Problem 5: The Empirical Method}
+\begin{block}{Empirical Method}
+Repeat an experiment a large number of times and use the proportion of times an outcome occurs to approximate its probability.
+\end{block}
+
+\vspace{0.3cm}
+\textbf{Simulation:} Use technology to conduct a virtual experiment
+
+\vspace{0.3cm}
+\textbf{Task:} Run the CoinFlip.R code to simulate three coin tosses many times
+
+\vspace{0.3cm}
+\textbf{Expected Result:} The simulated probability of three heads should be close to the theoretical probability: $P(HHH) = 0.125$
+
+\vspace{0.3cm}
+The more simulations we run, the closer we get to 0.125 (Law of Large Numbers!)
+\end{frame}
+
+\section{Problem 6: Two Dice}
+
+\begin{frame}{Problem 6: Two Fair Dice}
+\textbf{Experiment:} Roll two fair dice (one green, one red)
+
+\vspace{0.3cm}
+\textbf{(a) Sample Space (36 outcomes):}
+
+\begin{center}
+\small
+\begin{tabular}{cccccc}
+(1,1) & (1,2) & (1,3) & (1,4) & (1,5) & (1,6) \\
+(2,1) & (2,2) & (2,3) & (2,4) & (2,5) & (2,6) \\
+(3,1) & (3,2) & (3,3) & (3,4) & (3,5) & (3,6) \\
+(4,1) & (4,2) & (4,3) & (4,4) & (4,5) & (4,6) \\
+(5,1) & (5,2) & (5,3) & (5,4) & (5,5) & (5,6) \\
+(6,1) & (6,2) & (6,3) & (6,4) & (6,5) & (6,6) \\
+\end{tabular}
+\end{center}
+
+Format: (Green die, Red die)
+\end{frame}
+
+\begin{frame}{Problem 6: Two Dice (continued)}
+\textbf{(b) Are all outcomes equally likely?}
+
+Yes! Since both dice are fair, each of the 36 outcomes has probability $\frac{1}{36} \approx 0.0278$
+
+\vspace{0.5cm}
+\textbf{(c) Event A: The sum of the two dice is seven}
+
+$$A = \{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}$$
+
+$$P(A) = \frac{6}{36} = \frac{1}{6} \approx 0.167$$
+
+\vspace{0.3cm}
+The sum of 7 is the most likely sum when rolling two dice!
+\end{frame}
+
+\section{Problem 7: Sum of Two Dice}
+
+\begin{frame}{Problem 7: Recording Only the Sum}
+\textbf{Experiment:} Roll two fair dice and record only the sum
+
+\vspace{0.3cm}
+\textbf{(a) Sample Space:}
+
+$$S = \{2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12\}$$
+
+11 possible outcomes (sums from 2 to 12)
+
+\vspace{0.5cm}
+\textbf{(b) Are all outcomes equally likely?}
+
+\textbf{No!} Some sums occur more frequently than others.
+
+\begin{itemize}
+\item Sum of 2: only (1,1) $\rightarrow P = \frac{1}{36}$
+\item Sum of 7: six ways $\rightarrow P = \frac{6}{36}$
+\item Sum of 12: only (6,6) $\rightarrow P = \frac{1}{36}$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Distribution of Sums (Two Dice)}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Sum} & \textbf{Ways} & \textbf{Probability} \\
+\hline
+2 & 1 & 1/36 $\approx$ 0.028 \\
+3 & 2 & 2/36 $\approx$ 0.056 \\
+4 & 3 & 3/36 $\approx$ 0.083 \\
+5 & 4 & 4/36 $\approx$ 0.111 \\
+6 & 5 & 5/36 $\approx$ 0.139 \\
+7 & 6 & 6/36 $\approx$ 0.167 \\
+8 & 5 & 5/36 $\approx$ 0.139 \\
+9 & 4 & 4/36 $\approx$ 0.111 \\
+10 & 3 & 3/36 $\approx$ 0.083 \\
+11 & 2 & 2/36 $\approx$ 0.056 \\
+12 & 1 & 1/36 $\approx$ 0.028 \\
+\hline
+\end{tabular}
+\end{center}
+\end{frame}
+
+\section{Problem 8: Three Dice Simulation}
+
+\begin{frame}{Problem 8: Three Dice Simulation}
+\textbf{Experiment:} Roll three fair dice and record the sum
+
+\vspace{0.3cm}
+\textbf{Sample Space:} Sums from 3 to 18
+
+\vspace{0.3cm}
+\textbf{Question:} Are all sums equally likely?
+
+\textbf{No!} Just like with two dice, some sums are more common:
+\begin{itemize}
+\item Sum of 3: only (1,1,1) - very rare
+\item Sum of 10 or 11: many combinations - more common
+\item Sum of 18: only (6,6,6) - very rare
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Task:} Run Roll3Dice.R in RStudio to simulate 1,000 rolls and estimate probabilities
+
+\vspace{0.3cm}
+This demonstrates the Law of Large Numbers in action!
+\end{frame}
+
+\begin{frame}{Additional Example: Drawing Cards}
+\textbf{Experiment:} Draw one card from a standard 52-card deck
+
+\vspace{0.3cm}
+Find these probabilities:
+\begin{itemize}
+\item $P(\text{King}) = \frac{4}{52} = \frac{1}{13} \approx 0.077$
+\item $P(\text{Spade}) = \frac{13}{52} = \frac{1}{4} = 0.25$
+\item $P(\text{Red card}) = \frac{26}{52} = \frac{1}{2} = 0.5$
+\item $P(\text{Face card}) = \frac{12}{52} = \frac{3}{13} \approx 0.231$
+\item $P(\text{King of Spades}) = \frac{1}{52} \approx 0.019$
+\end{itemize}
+
+\vspace{0.2cm}
+\small{Note: Face cards are Jacks, Queens, and Kings (3 per suit)}
+\end{frame}
+
+\begin{frame}{Summary}
+\textbf{Key Takeaways:}
+\begin{enumerate}
+\item Sample spaces list all possible outcomes
+\item For equally likely outcomes: $P(A) = \frac{k}{n}$
+\item Not all sample spaces have equally likely outcomes!
+\item The Empirical Method uses repeated trials to estimate probabilities
+\item Simulations demonstrate the Law of Large Numbers
+\item As trials increase, empirical probability $\rightarrow$ theoretical probability
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Practice Problems}
+\textbf{Try these on your own:}
+
+\begin{enumerate}
+\item A spinner has 8 equal sections numbered 1-8. What is $P(\text{even number})$?
+
+\item Two fair coins are tossed. What is $P(\text{at least one head})$?
+
+\item A bag contains 3 red, 4 blue, and 5 green marbles. If you draw one marble at random, what is $P(\text{not green})$?
+\end{enumerate}
+
+\vspace{0.5cm}
+\textbf{Answers:}
+\begin{enumerate}
+\item $\frac{4}{8} = 0.5$
+\item $\frac{3}{4} = 0.75$
+\item $\frac{7}{12} \approx 0.583$
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\begin{center}
+\Huge Questions?
+\end{center}
+\end{frame}
+
+\end{document}

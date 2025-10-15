@@ -1,0 +1,410 @@
+% MATH 1212 DD15 - Least-Squares Regression Line
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\title{Least-Squares Regression Line}
+\subtitle{MATH 1212 - DD15}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Learning Objectives}
+\begin{block}{Today's Goals}
+\begin{itemize}
+    \item \textbf{LO 1.} Compute the least-squares regression line
+    \item \textbf{LO 2.} Use the least-squares regression line to make predictions
+    \item \textbf{LO 3.} Interpret predicted values, the slope, and the y-intercept of the least-squares regression line
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Introduction to Linear Regression}
+\begin{itemize}
+    \item We've seen that house size and selling price have a \textbf{strong positive linear association} ($r = 0.901$)
+    \item To make predictions, we need more than just correlation
+    \item We need a \textbf{line} that best fits the data
+    \item \textbf{Question:} How do we find the "best" line?
+\end{itemize}
+\end{frame}
+
+\begin{frame}{What Makes a Line "Best Fit"?}
+\begin{itemize}
+    \item For each line, we measure the \textbf{vertical distances} from data points to the line
+    \item We square these distances and add them up
+    \item The \textbf{least-squares regression line} minimizes this sum
+\end{itemize}
+\vspace{0.3cm}
+\begin{block}{Definition}
+The \textbf{least-squares regression line} is the line for which the sum of squared vertical distances is as small as possible.
+\end{block}
+
+\begin{center}
+ \includegraphics[scale=.5]{Precentations/DD15/Figure 4.5.png}
+ \end{center}
+\textit{See Figure 4.5of the textbook}
+\end{frame}
+
+\begin{frame}{Equation of the Least-Squares Regression Line}
+Given ordered pairs $(x, y)$ with:
+\begin{itemize}
+    \item Sample means $\bar{x}$ and $\bar{y}$
+    \item Sample standard deviations $s_x$ and $s_y$
+    \item Correlation coefficient $r$
+\end{itemize}
+
+\vspace{0.3cm}
+The equation for predicting $y$ from $x$ is:
+\begin{block}{Regression Equation}
+$$\hat{y} = b_0 + b_1 x$$
+where:
+$$b_1 = r \frac{s_y}{s_x} \text{ (slope)}$$
+$$b_0 = \bar{y} - b_1 \bar{x} \text{ (y-intercept)}$$
+\end{block}
+\end{frame}
+
+\begin{frame}{Terminology}
+\begin{block}{Variables}
+\begin{itemize}
+    \item \textbf{Response variable} (outcome variable): The variable we want to predict ($y$)
+    \item \textbf{Explanatory variable} (predictor variable): The variable we use to make predictions ($x$)
+    \item \textbf{Predicted value} ($\hat{y}$): The value calculated using the regression line
+\end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+\textbf{Example:} Predicting selling price from house size
+\begin{itemize}
+    \item Response variable: Selling price
+    \item Explanatory variable: House size
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Computing Regression in RStudio}
+The \texttt{lm()} function computes the linear model:
+
+\vspace{0.3cm}
+\textbf{General syntax:}
+\begin{verbatim}
+Model_Name = lm(y ~ x, data = Data_Set_Name)
+\end{verbatim}
+
+\vspace{0.3cm}
+The \texttt{\~} symbol means "is predicted by" or "depends on"
+\end{frame}
+
+\begin{frame}[fragile]{Example 1: House Size and Price}
+\textbf{RStudio Code:}
+\begin{verbatim}
+size = Size_And_Selling_Price_For_Houses$
+       "Size (square feet)"
+price = Size_And_Selling_Price_For_Houses$
+        "Selling Price ($1000s)"
+plot(size, price, pch=16, 
+     xlim=c(2400,3400), ylim=c(400,500))
+House = lm(price ~ size, 
+           data=Size_And_Selling_Price_For_Houses)
+House$coefficients
+\end{verbatim}
+\end{frame}
+
+\begin{frame}{Example 1: Results}
+\textbf{Least-squares regression line:}
+$$\hat{y} = 160.1939 + 0.0992x$$
+
+\vspace{0.3cm}
+where:
+\begin{itemize}
+    \item $x$ = house size (square feet)
+    \item $\hat{y}$ = predicted selling price (\$1000s)
+    \item Slope: $b_1 = 0.0992$
+    \item Y-intercept: $b_0 = 160.1939$
+\end{itemize}
+
+\vspace{0.3cm}
+To display the line on the plot:
+\begin{center}
+\texttt{abline(House)}
+\end{center}
+\end{frame}
+
+\begin{frame}{Using the Regression Line: Making Predictions}
+\textbf{Example:} Predict the selling price of a 2800 square foot house.
+
+\vspace{0.3cm}
+\begin{align*}
+\hat{y} &= 160.1939 + 0.0992 \times 2800\\
+&= 160.1939 + 277.76\\
+&= 437.95 \approx 438.0
+\end{align*}
+
+\vspace{0.3cm}
+\begin{block}{Interpretation}
+We predict the selling price will be \textbf{438.0 thousand dollars}, or \textbf{\$438,000}.
+\end{block}
+\end{frame}
+
+\begin{frame}{Practice: Making Predictions}
+\textbf{Your turn!} Use $\hat{y} = 160.1939 + 0.0992x$
+
+\vspace{0.5cm}
+\begin{enumerate}
+    \item Predict the selling price of a 3000 square foot house.
+    \vspace{1cm}
+    \item Predict the selling price of a 2500 square foot house.
+    \vspace{1cm}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Practice: Solutions}
+\textbf{Solution 1:} House with 3000 square feet
+\begin{align*}
+\hat{y} &= 160.1939 + 0.0992 \times 3000\\
+&= 160.1939 + 297.6\\
+&= 457.79 \text{ or } \$457,790
+\end{align*}
+
+\vspace{0.5cm}
+\textbf{Solution 2:} House with 2500 square feet
+\begin{align*}
+\hat{y} &= 160.1939 + 0.0992 \times 2500\\
+&= 160.1939 + 248\\
+&= 408.19 \text{ or } \$408,190
+\end{align*}
+\end{frame}
+
+\begin{frame}{The Point of Averages}
+\begin{block}{Important Property}
+The least-squares regression line \textbf{always passes through} the point $(\bar{x}, \bar{y})$.
+\end{block}
+
+\vspace{0.3cm}
+\textbf{Verify in RStudio:}
+\begin{itemize}
+    \item \texttt{mean(size)}
+    \item \texttt{mean(price)}
+    \item \texttt{160.19391458 + 0.09919795*mean(size)}
+\end{itemize}
+
+\vspace{0.3cm}
+This confirms our regression line is correct!
+\end{frame}
+
+\begin{frame}{Interpreting Predicted Values}
+\begin{block}{Key Concept}
+For any given value of $x$, the predicted value $\hat{y}$ estimates the \textbf{average outcome} for all points with that $x$-value.
+\end{block}
+
+\vspace{0.3cm}
+\textbf{Example:} When we predict that a 3000 sq ft house sells for \$457,790, we're estimating the \textbf{average price} of all 3000 sq ft houses.
+
+\vspace{0.3cm}
+Individual houses may sell for more or less than this predicted value.
+\end{frame}
+
+\begin{frame}{Interpreting the Y-Intercept}
+The y-intercept $b_0$ is where the line crosses the y-axis.
+
+\vspace{0.3cm}
+\begin{block}{Interpretation Rules}
+\begin{itemize}
+    \item \textbf{If data contains both positive and negative $x$-values:} \\
+    $b_0$ is the estimated outcome when $x = 0$
+    \item \textbf{If all $x$-values are positive or all negative:} \\
+    $b_0$ has \textbf{no useful interpretation}
+\end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+\textbf{In our example:} All house sizes are positive, so the y-intercept (160.1939) doesn't have a practical meaning. (A house can't have 0 square feet!)
+\end{frame}
+
+\begin{frame}{Interpreting the Slope}
+The slope $b_1$ tells us the rate of change.
+
+\vspace{0.3cm}
+\begin{block}{Slope Interpretation}
+If the explanatory variable increases by 1 unit, the predicted response variable changes by $b_1$ units.
+\end{block}
+
+\vspace{0.3cm}
+\textbf{In our example:} $b_1 = 0.0992$
+
+For each additional square foot, the predicted selling price increases by 0.0992 thousand dollars, or \textbf{\$99.20}.
+\end{frame}
+
+\begin{frame}{Slope: General Rule}
+\begin{block}{General Interpretation}
+If the explanatory variable differs by an amount $d$, the predicted values will differ by $b_1 \cdot d$.
+\end{block}
+
+\vspace{0.3cm}
+\textbf{Example:} Two houses differ in size by 100 square feet. By how much do their predicted prices differ?
+
+\vspace{0.3cm}
+\begin{align*}
+\text{Price difference} &= b_1 \cdot d\\
+&= 0.0992 \times 100\\
+&= 9.92 \text{ thousand dollars}\\
+&= \$9,920
+\end{align*}
+\end{frame}
+
+\begin{frame}{Practice: Price Difference}
+\textbf{Problem:} Two houses are for sale. One is 1900 square feet and the other is 1750 square feet. Predict their price difference.
+
+\vspace{0.5cm}
+\textbf{Step 1:} Find the difference in size
+$$d = 1900 - 1750 = 150 \text{ square feet}$$
+
+\vspace{0.3cm}
+\textbf{Step 2:} Multiply by the slope
+\begin{align*}
+\text{Price difference} &= 0.0992 \times 150\\
+&= 14.88 \text{ thousand dollars}\\
+&= \$14,880
+\end{align*}
+\end{frame}
+
+\begin{frame}{Additional Example: Different Approach}
+We could also predict each price separately:
+
+\vspace{0.3cm}
+\textbf{House 1 (1900 sq ft):}
+$$\hat{y}_1 = 160.1939 + 0.0992(1900) = 348.64$$
+
+\vspace{0.3cm}
+\textbf{House 2 (1750 sq ft):}
+$$\hat{y}_2 = 160.1939 + 0.0992(1750) = 333.76$$
+
+\vspace{0.3cm}
+\textbf{Difference:}
+$$348.64 - 333.76 = 14.88 \text{ thousand dollars}$$
+
+Same answer! Both methods work.
+\end{frame}
+
+\begin{frame}[fragile]{Example 2: Eggs and Milk Prices}
+\textbf{Your turn to practice!}
+
+\vspace{0.3cm}
+Import \texttt{Eggs\_And\_Milk.csv} to RStudio:
+
+\begin{verbatim}
+Eggs = Eggs_And_Milk$"Dozen Eggs"
+Milk = Eggs_And_Milk$"Gallon of Milk"
+\end{verbatim}
+
+\vspace{0.3cm}
+\textbf{Tasks:}
+\begin{enumerate}
+    \item Construct a scatterplot (milk vs eggs)
+    \item Compute the least-squares regression line
+    \item Display the line on the scatterplot
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Example 2: RStudio Code}
+\begin{verbatim}
+# Scatterplot
+plot(Eggs, Milk, pch=16,
+     xlab="Price of Dozen Eggs ($)",
+     ylab="Price of Gallon of Milk ($)",
+     main="Eggs vs Milk Prices")
+
+# Compute regression line
+Grocery = lm(Milk ~ Eggs, 
+             data=Eggs_And_Milk)
+
+# Display coefficients
+Grocery$coefficients
+
+# Add line to plot
+abline(Grocery, col="blue", lwd=2)
+\end{verbatim}
+\end{frame}
+
+\begin{frame}{Example 2: Making Predictions}
+\textbf{Question (f):} Predict the price of a gallon of milk when eggs cost \$1.95.
+
+\vspace{0.5cm}
+\textbf{Steps:}
+\begin{enumerate}
+    \item Get the regression equation from RStudio output
+    \item Substitute $x = 1.95$ into the equation
+    \item Calculate $\hat{y}$
+\end{enumerate}
+
+\vspace{0.5cm}
+\textit{You'll complete this with your actual data!}
+\end{frame}
+
+\begin{frame}{Example 2: Interpreting the Slope}
+\textbf{Question (g):} If the price of eggs differs by \$0.25 from one month to the next, by how much would you expect the price of milk to differ?
+
+\vspace{0.5cm}
+\textbf{Solution:}
+\begin{itemize}
+    \item Use the formula: Price difference = $b_1 \cdot d$
+    \item Here, $d = 0.25$ (the difference in egg prices)
+    \item Multiply the slope by 0.25
+\end{itemize}
+
+\vspace{0.5cm}
+\textit{The answer depends on the slope you calculate from the data.}
+\end{frame}
+
+\begin{frame}{Summary: Key Concepts}
+\begin{enumerate}
+    \item The \textbf{least-squares regression line} minimizes the sum of squared vertical distances
+    \item \textbf{Equation:} $\hat{y} = b_0 + b_1 x$
+    \item Use the line to make \textbf{predictions} for specific $x$-values
+    \item The \textbf{slope} $b_1$ tells us the rate of change
+    \item The line passes through $(\bar{x}, \bar{y})$
+    \item Predicted values estimate \textbf{average outcomes}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Quick Reference: Interpretations}
+\begin{block}{Slope ($b_1$)}
+For each 1-unit increase in $x$, $\hat{y}$ changes by $b_1$ units.
+\end{block}
+
+\begin{block}{Y-intercept ($b_0$)}
+Only meaningful if data includes $x = 0$ or both positive and negative $x$-values.
+\end{block}
+
+\begin{block}{Prediction ($\hat{y}$)}
+Estimates the average $y$-value for all observations with a given $x$-value.
+\end{block}
+\end{frame}
+
+\begin{frame}{Practice Problems Summary}
+Today you'll work on:
+\begin{enumerate}
+    \item Computing regression lines in RStudio
+    \item Making predictions using the regression equation
+    \item Interpreting slopes and intercepts in context
+    \item Calculating differences in predicted values
+    \item Applying concepts to a new dataset (Eggs \& Milk)
+\end{enumerate}
+
+\vspace{0.5cm}
+\textbf{Remember:} Use \texttt{lm(y \~\ x, data = dataset)} in RStudio!
+\end{frame}
+
+\begin{frame}
+\begin{center}
+{\Large Questions?}
+
+\vspace{1cm}
+
+{\large Let's begin working through the examples!}
+\end{center}
+\end{frame}
+
+\end{document}
